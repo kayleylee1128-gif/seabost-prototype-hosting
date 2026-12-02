@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>采购入库质检与退件次品处理流程宣导</title>
+  <style>
+    :root{--ink:#14213d;--muted:#667085;--line:#dbe4f0;--bg:#f4f7fb;--card:#fff;--blue:#1677ff;--blue-soft:#eaf3ff;--cyan:#0e7490;--green:#15803d;--green-soft:#ecfdf3;--orange:#b45309;--orange-soft:#fff7ed;--red:#c2410c;--red-soft:#fff1f2;--purple:#6d28d9;--purple-soft:#f5f3ff;--shadow:0 16px 40px rgba(20,33,61,.08)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif} a{color:var(--blue);text-decoration:none} .wrap{max-width:1240px;margin:auto;padding:0 28px}
+    .hero{background:linear-gradient(135deg,#0d2346 0%,#124b91 55%,#1677ff 100%);color:#fff;padding:54px 0 46px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-160px;top:-250px;box-shadow:0 0 0 70px rgba(255,255,255,.04),0 0 0 140px rgba(255,255,255,.03)}.eyebrow{display:flex;gap:10px;align-items:center;color:#b9d7ff;font-weight:700;letter-spacing:.08em}.eyebrow span{padding:3px 9px;border:1px solid rgba(255,255,255,.28);border-radius:999px}.hero h1{font-size:36px;line-height:1.25;margin:22px 0 12px;letter-spacing:-.02em}.hero p{max-width:850px;color:#dceaff;font-size:16px;margin:0}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.meta span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;color:#e8f2ff}
+    .toc{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);box-shadow:0 4px 18px rgba(20,33,61,.04)}.toc .wrap{display:flex;gap:7px;overflow:auto;padding-top:10px;padding-bottom:10px}.toc a{white-space:nowrap;padding:7px 12px;color:#475467;border-radius:8px}.toc a:hover{background:var(--blue-soft);color:var(--blue)}
+    main{padding:30px 0 70px}.section{margin:26px 0 38px}.section h2{font-size:24px;margin:0 0 14px;letter-spacing:-.01em}.section h3{font-size:18px;margin:24px 0 12px}.lead{color:var(--muted);margin:0 0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:24px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.rule{padding:16px;border-radius:12px;border:1px solid var(--line);background:#fff}.rule strong{display:block;font-size:16px;margin-bottom:4px}.rule p{margin:0;color:var(--muted)}.rule.blue{background:var(--blue-soft);border-color:#b8d5ff}.rule.green{background:var(--green-soft);border-color:#b7ebc6}.rule.orange{background:var(--orange-soft);border-color:#fed7aa}.rule.purple{background:var(--purple-soft);border-color:#ddd6fe}.rule.red{background:var(--red-soft);border-color:#fecdd3}
+    .flow{display:grid;gap:18px}.lane{border:1px solid var(--line);border-radius:14px;background:#fbfdff;padding:18px}.lane-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;margin-bottom:15px}.lane-title i{width:26px;height:26px;display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:8px;font-style:normal;font-size:13px}.steps{display:flex;align-items:stretch;gap:10px;overflow:auto;padding-bottom:4px}.step{min-width:150px;flex:1;border:1px solid #b8d5ff;background:var(--blue-soft);border-radius:11px;padding:12px 13px;position:relative}.step b{display:block;line-height:1.4;margin-bottom:4px}.step small{display:block;color:#52637c;line-height:1.5}.step:not(:last-child):after{content:"→";position:absolute;right:-19px;top:27px;color:#7a9ac2;font-size:21px;font-weight:700;z-index:2}.step.decision{background:var(--orange-soft);border-color:#f8c77c}.step.success{background:var(--green-soft);border-color:#a7e3b5}.step.warn{background:var(--red-soft);border-color:#f7b5bd}.step.purple{background:var(--purple-soft);border-color:#d6bcff}.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.branch .branch-title{grid-column:1/-1;color:var(--muted);font-size:13px}.branch .step{min-width:0}.flow-note{margin-top:13px;padding:11px 13px;background:#f8fafc;border-left:3px solid var(--blue);color:#475467;border-radius:0 8px 8px 0}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}.table th,.table td{padding:13px 14px;text-align:left;border-bottom:1px solid #edf1f6;vertical-align:top}.table th{background:#f7f9fc;color:#344054;font-weight:800;white-space:nowrap}.table tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}.tag.blue{background:var(--blue-soft);color:var(--blue)}.tag.green{background:var(--green-soft);color:var(--green)}.tag.orange{background:var(--orange-soft);color:var(--orange)}.tag.red{background:var(--red-soft);color:var(--red)}.tag.purple{background:var(--purple-soft);color:var(--purple)}
+    .focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.focus-group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.focus-group.purchase{border-top:4px solid var(--blue)}.focus-group.return{border-top:4px solid var(--green)}.focus-group h3{margin:0 0 13px;font-size:19px}.focus-group h3 span{font-size:12px;padding:3px 9px;border-radius:999px;margin-left:7px;vertical-align:middle;font-weight:700}.focus-group.purchase h3 span{color:var(--blue);background:var(--blue-soft)}.focus-group.return h3 span{color:var(--green);background:var(--green-soft)}.focus-list{display:grid;gap:10px}.focus-item{display:flex;gap:10px;padding:11px 12px;background:#f8fafc;border-radius:10px}.focus-item b{display:block;font-size:14px;line-height:1.45}.focus-item p{margin:3px 0 0;color:var(--muted);line-height:1.55}.focus-item:before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--blue)}.focus-group.return .focus-item:before{background:var(--green)}
+    .role-sections{display:grid;gap:18px}.role-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.role-card{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}.role-card h4{margin:0;color:var(--ink);font-size:15px}.role-card .checklist{margin-top:10px}.role-card .check{background:#f8fafc}
+    .callout{border-radius:13px;padding:16px 18px;margin:14px 0;border:1px solid}.callout strong{display:block;margin-bottom:4px}.callout.info{background:var(--blue-soft);border-color:#b8d5ff}.callout.warn{background:var(--orange-soft);border-color:#fed7aa}.callout.danger{background:var(--red-soft);border-color:#fecdd3}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}.check:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;margin-right:8px;border-radius:50%;background:#dcfce7;color:var(--green);font-weight:800}.process-bar{display:flex;gap:0;margin:14px 0 4px;overflow:auto}.process-bar span{position:relative;min-width:145px;flex:1;text-align:center;padding:12px 22px;background:#f1f5f9;color:#475467}.process-bar span:first-child{border-radius:9px 0 0 9px}.process-bar span:last-child{border-radius:0 9px 9px 0}.process-bar span:not(:last-child):after{content:"";position:absolute;right:-12px;top:0;border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:12px solid #f1f5f9;z-index:2}.process-bar span:not(:first-child){margin-left:8px}
+    footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);padding:22px 0 34px}.small{font-size:12px;color:var(--muted)}
+    @media(max-width:860px){.hero h1{font-size:28px}.grid,.focus-grid,.role-cards{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.branch{grid-template-columns:1fr}.wrap{padding:0 16px}.card{padding:17px}}
+    @media print{.toc{display:none}.hero{padding:28px 0;background:#123b73}.card{box-shadow:none;break-inside:avoid}.section{break-inside:avoid}body{background:#fff}}
+  </style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow"><span>ERP</span><span>业务宣导</span><span>流程版</span></div>
+      <h1>采购入库质检与退件次品处理流程</h1>
+      <p>面向仓库、采购、质检、平台运营与财务的统一操作口径。请按本文件执行收货、拍照、次品存放、处置、审批和库存流水闭环。</p>
+      <div class="meta"><span>版本：最新流程宣导版</span><span>更新日期：2026-12-02</span><span>适用：采购入库 / 退件 / 次品处理</span></div>
+    </div>
+  </header>
+  <nav class="toc"><div class="wrap"><a href="#remember">先记住</a><a href="#purchase">流程一：采购来货</a><a href="#return">流程二：退件次品</a><a href="#decision">处置方案</a><a href="#approval">审批与单据</a><a href="#modules">模块调整</a><a href="#checklist">岗位检查清单</a></div></nav>
+  <main class="wrap">
+    <section class="section" id="remember">
+      <h2>一、先区分两条流程的重点关注事项</h2>
+      <p class="lead">采购入库和退件次品是两条独立链路：采购入库关注物流面单、送货单和 PO 绑定；退件流程关注次品拍照、存放方案、次品仓和后续处置。</p>
+      <div class="focus-grid">
+        <div class="focus-group purchase">
+          <h3>采购入库重点 <span>采购来货</span></h3>
+          <div class="focus-list">
+            <div class="focus-item"><div><b>根据物流单号或 PO 单号找采购单</b><p>找到采购单后，再根据采购单查找入库单并自动绑定；已绑定入库单的不再识别 PO。</p></div></div>
+            <div class="focus-item"><div><b>PDA 收货页面必拍物流面单</b><p>每个采购来货都要拍；扫描物流单号无法找到入库单时，也必须在 PDA 页面完成拍照。</p></div></div>
+            <div class="focus-item"><div><b>质检节点已对接高拍仪时，必须拍送货单</b><p>质检员调用高拍仪拍送货单，系统识别送货单上的 PO 单号；送货单图片作为质检凭证保存。</p></div></div>
+            <div class="focus-item"><div><b>找不到采购单时先放置货物</b><p>质检员把货物放置一旁，等待采购员绑定；绑定完成后，质检员只需在质检页面扫描物流单号即可继续质检。</p></div></div>
+          </div>
+        </div>
+        <div class="focus-group return">
+          <h3>退件次品重点 <span>退件处理</span></h3>
+          <div class="focus-list">
+            <div class="focus-item"><div><b>次品先拍照，再按配置判断存放区</b><p>次品图片关联退件单和 SKU；供应商是否支持返修是命中上架次品区的必要条件之一。</p></div></div>
+            <div class="focus-item"><div><b>上架次品区必须生成上架任务</b><p>按供应商确定次品货位，完成后进入映射的次品仓，生成次品入库流水并回传处理池。</p></div></div>
+            <div class="focus-item"><div><b>次品暂存区不加库存</b><p>退件任务完成后回传次品处理池，仅记录待处理数据，不增加次品库存。</p></div></div>
+            <div class="focus-item"><div><b>审批在单据生成后进行</b><p>先生成报损/返修出库单，再推送钉钉审批；审批拒绝时将对应数量加回次品池。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="purchase">
+      <h2>二、采购入库流程：正常来货 → PDA 收货 → 入库质检</h2>
+      <p class="lead">本流程只适用于采购来货。物流面单由 PDA 收货页面拍摄，送货单由质检页面拍摄；两类图片用途不同，不可混用。</p>
+      <div class="card flow">
+        <div class="lane">
+          <div class="lane-title"><i>1</i>PDA 收货：拍物流面单并处理入库单绑定</div>
+          <div class="steps">
+            <div class="step"><b>正常采购来货</b><small>仓库收到采购货，进入 PDA 收货页面。</small></div>
+            <div class="step"><b>扫描物流单号 / PO 单号</b><small>记录物流单、收货仓库和收货任务。</small></div>
+            <div class="step"><b>拍来货物流面单</b><small>每个采购来货必拍；扫描物流单号无法找到入库单时也必须拍。</small></div>
+            <div class="step decision"><b>是否已经绑定入库单？</b><small>只判断当前收货记录是否已有入库单关联。</small></div>
+            <div class="step success"><b>是：沿用已绑定关系</b><small>不再识别 PO，直接继续完成收货记录。</small></div>
+          </div>
+          <div class="branch">
+            <div class="branch-title">否：系统先匹配 PO；未匹配到也不阻断收货</div>
+            <div class="step success"><b>根据物流单号或 PO 单号查找采购单</b><small>找到采购单后，再按采购单查找入库单。</small></div>
+            <div class="step success"><b>找到入库单 → 自动绑定</b><small>绑定成功后继续收货。</small></div>
+            <div class="step warn"><b>未找到入库单</b><small>保留物流面单照片，正常完成收货记录，货物进入待质检状态。</small></div>
+          </div>
+          <div class="flow-note">“未找到入库单”不等于“不能收货”。PDA 收货要先完成物流面单拍照和收货记录，后续由质检页面识别送货单 PO。</div>
+        </div>
+        <div class="lane">
+          <div class="lane-title"><i>2</i>质检页面：拍送货单并识别 PO</div>
+          <div class="steps">
+            <div class="step"><b>质检员扫描物流单号</b><small>进入入库质检页面，读取 PDA 收货记录。</small></div>
+            <div class="step"><b>拍来货送货单</b><small>已连接高拍仪时打开设备拍照并保存送货单。</small></div>
+            <div class="step decision"><b>当前是否已绑定入库单？</b><small>已绑定时不再识别 PO；未绑定时识别送货单。</small></div>
+            <div class="step success"><b>是：直接质检</b><small>保存送货单图片，进入正常质检/入库。</small></div>
+          </div>
+          <div class="branch">
+            <div class="branch-title">否：识别送货单上的 PO 单号</div>
+            <div class="step success"><b>找到采购单</b><small>系统按识别出的 PO 自动绑定入库单，质检员继续质检。</small></div>
+            <div class="step warn"><b>无法找到采购单</b><small>质检员将货物放置一旁，等待采购员绑定。</small></div>
+          </div>
+          <div class="flow-note">采购员完成 PO 绑定后，质检员无需重新收货，只需在质检页面再次扫描物流单号，即可继续质检。PDA 拍物流面单支持多张；质检送货单也支持保存和查看。</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="callout info"><strong>物流面单｜PDA 收货页面</strong>每个采购来货必拍；主要用于证明来货物流信息和支撑后续追溯。</div>
+        <div class="callout info"><strong>送货单｜质检页面</strong>每个采购来货必拍；已连接高拍仪时调用设备拍照，并识别送货单上的 PO 单号。</div>
+      </div>
+      <div class="callout warn"><strong>未找到采购单时的现场动作</strong>质检员先把货物放置一旁，不继续质检；采购员完成 PO 绑定后，质检员只需回到质检页面扫描物流单号，即可恢复质检。</div>
+    </section>
+
+    <section class="section" id="return">
+      <h2>三、退件流程：退件收货 → 次品质检 → 次品处理</h2>
+      <p class="lead">本流程独立于采购入库流程，不使用采购来货的物流面单 / 送货单 PO 绑定逻辑；退件按退件单、SKU、供应商和次品配置处理。</p>
+      <div class="card flow">
+        <div class="lane">
+          <div class="lane-title"><i>1</i>退件收货、质检与存放方案识别</div>
+          <div class="steps">
+            <div class="step"><b>仓库收到退件</b><small>按退件任务收货，展示推荐次品货位。</small></div>
+            <div class="step decision"><b>质检是否为次品？</b><small>合格品走正常退件入库；次品进入拍照和配置识别。</small></div>
+            <div class="step"><b>高拍仪拍照次品</b><small>图片关联退件单和 SKU，页面可查看。</small></div>
+            <div class="step decision"><b>系统读取次品配置</b><small>条件包含 SKU、销量、仓库、供应商支持返修等。</small></div>
+          </div>
+          <div class="branch">
+            <div class="branch-title">命中结果</div>
+            <div class="step success"><b>上架次品区</b><small>显示红色处置方案，生成次品上架任务。</small></div>
+            <div class="step purple"><b>次品暂存区 / 次品框归集</b><small>退件任务完成后回传处理池，不增加次品库存。</small></div>
+          </div>
+        </div>
+        <div class="lane">
+          <div class="lane-title"><i>2</i>上架次品区：确定供应商并入次品仓</div>
+          <div class="steps">
+            <div class="step success"><b>生成次品上架任务</b><small>关联退件单、出库批次和 SKU 明细。</small></div>
+            <div class="step success"><b>确定上架供应商</b><small>按订单出库批次查采购单供应商；无法关联时用默认供应商。</small></div>
+            <div class="step success"><b>推荐次品货位</b><small>优先推荐已绑定供应商的次品货位；没有则推荐空的次品货位。</small></div>
+            <div class="step success"><b>按供应商完成上架</b><small>货位属性必须为次品，库存进入对应次品仓。</small></div>
+            <div class="step success"><b>记录次品库存流水</b><small>类型：次品入库；完成后回传次品处理池。</small></div>
+          </div>
+          <div class="flow-note">次品仓与业务仓存在映射关系。次品上架、次品拣货、库存移动和流水记录均使用映射后的次品仓数据。</div>
+        </div>
+        <div class="lane">
+          <div class="lane-title"><i>3</i>次品暂存区：不形成库存</div>
+          <div class="steps">
+            <div class="step purple"><b>完成退件任务</b><small>保留退件单、SKU、数量、图片和配置结果。</small></div>
+            <div class="step purple"><b>回传次品处理池</b><small>可按供应商和处置记录继续设置方案。</small></div>
+            <div class="step purple"><b>不增加次品库存</b><small>暂存区报损、抵扣账单、索赔均只记录业务结果。</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="decision">
+      <h2>四、次品处置方案与库存结果</h2>
+      <div class="table-wrap card" style="padding:0">
+        <table class="table">
+          <thead><tr><th>存放类型</th><th>一级 / 二级方案</th><th>生成单据</th><th>库存与财务结果</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag blue">已上架次品区</span></td><td>返修 → 返修入库 / 返修换货</td><td>生成返修出库单；批量时一个供应商一张</td><td>次品仓产生返修出库流水；供应商返修后创建返修入库，质检合格后按良品入库。</td></tr>
+            <tr><td><span class="tag blue">已上架次品区</span></td><td>报损 → 报损</td><td>生成报损出库单</td><td>仓库从次品仓拣货报损，产生次品类型报损出库流水；无挽损。</td></tr>
+            <tr><td><span class="tag blue">已上架次品区</span></td><td>报损 → 抵扣账单</td><td>生成报损出库单；批量可关联多个处置记录号</td><td>次品仓完成报损出库；按供应商维护抵扣金额，生成供应商对账明细。</td></tr>
+            <tr><td><span class="tag blue">已上架次品区</span></td><td>报损 → 赔款</td><td>生成报损出库单</td><td>次品仓完成报损出库；赔款金额、流水、方式、状态和凭证均按供应商维护。</td></tr>
+            <tr><td><span class="tag purple">次品暂存区</span></td><td>报损</td><td>不生成报损出库单</td><td>只记录报损结果，不加减库存。</td></tr>
+            <tr><td><span class="tag purple">次品暂存区</span></td><td>抵扣账单</td><td>不生成报损出库单</td><td>按供应商生成对账单明细，不产生库存流水。</td></tr>
+            <tr><td><span class="tag purple">次品暂存区</span></td><td>索赔</td><td>不生成报损出库单</td><td>只记录索赔结果，不产生库存流水。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn"><strong>批量设置校验</strong>只能批量选择相同次品存放类型的数据。按供应商排序展示；抵扣金额、赔款方式、赔款凭证和收件信息均按供应商维度维护。</div>
+    </section>
+
+    <section class="section" id="approval">
+      <h2>五、单据生成与钉钉审批</h2>
+      <p class="lead">审批不是单据生成的前置条件：业务先生成出库单，再将单据推送钉钉审批。</p>
+      <div class="process-bar"><span>设置处置方案</span><span>生成出库单</span><span>推送钉钉审批</span><span>审批通过</span><span>仓库作业 / 财务流转</span></div>
+      <div class="grid" style="margin-top:18px">
+        <div class="rule red"><strong>次品报损审批</strong><p>节点：采购主管 → 平台运营负责人。平台店铺为空时，按现有采购主管流转，不产生空审批节点。</p></div>
+        <div class="rule purple"><strong>次品返修审批</strong><p>节点：采购主管。关联信息以处置方案和出库单为准，不再填写关联单号字段。</p></div>
+        <div class="rule green"><strong>审批拒绝</strong><p>对应出库单作废/停止后，将对应数量加回次品处理池，保留拒绝原因和处理记录。</p></div>
+      </div>
+      <h3>审批申请页面口径</h3>
+      <div class="table-wrap card" style="padding:0"><table class="table">
+        <thead><tr><th>审批流</th><th>页面关键字段</th><th>审批节点</th><th>特殊规则</th></tr></thead>
+        <tbody>
+          <tr><td>次品报损审批</td><td>报损申请单、出库仓库、次品存放类型、平台、SKU、申请数量</td><td>采购主管 → 平台运营负责人</td><td>平台运营负责人按平台店铺查询业务单元中的店铺负责人；平台店铺为空时沿用采购主管流转。</td></tr>
+          <tr><td>次品返修审批</td><td>返修申请单、出库仓库、返修方案、供应商、返修费、SKU、申请数量</td><td>采购主管</td><td>返修入库和返修换货分别展示；批量返修按供应商拆分出库单。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="modules">
+      <h2>六、相关模块调整</h2>
+      <div class="table-wrap card" style="padding:0"><table class="table">
+        <thead><tr><th>模块</th><th>新增 / 调整内容</th><th>使用提示</th></tr></thead>
+        <tbody>
+          <tr><td>供应商系统</td><td>供应商新增“是否支持返修”字段。</td><td>只有支持返修的供应商，才可能命中上架次品区的返修条件。</td></tr>
+          <tr><td>次品处理配置</td><td>新增过去 X 天销量大于阈值、应用仓库、供应商支持返修等条件；条件组支持 OR，组内条件为 AND。</td><td>去掉货值区间条件；未命中时按配置提示异常。</td></tr>
+          <tr><td>退件入库操作</td><td>新增推荐次品货位、次品拍照、查看图片、生成次品上架任务、查看明细。</td><td>次品数量输入后，以红色显示“上架次品区 / 次品框归集”方案。</td></tr>
+          <tr><td>入库质检</td><td>小包入库质检、中转仓入库质检新增送货单拍照和查看图片；PDA 收货支持多张照片。</td><td>已绑定入库单时不识别 PO；未绑定才识别送货单 PO。</td></tr>
+          <tr><td>出库单 / 拣货任务</td><td>新增返修出库类型和库存类型字段；库存类型默认良品。</td><td>库存类型为次品时，只能推荐次品货位；缺货校验只查次品货位。</td></tr>
+          <tr><td>其他入库</td><td>新增返修入库类型。</td><td>返修入库质检合格后按良品库存入库，流水记录返修入库。</td></tr>
+          <tr><td>无单号包裹</td><td>新增图片列，展示仓库上传的送货单图片。</td><td>采购员可据此绑定 PO 或处理无单号包裹。</td></tr>
+          <tr><td>次品处理池</td><td>已处理页按处置记录号 + 供应商聚合，SKU 下沉到明细；点击单号查看退件单号和处理方案。</td><td>历史处理明细不展示“来源”字段；详情页的图片可查看和切换。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="ledger">
+      <h2>七、库存流水单据口径</h2>
+      <div class="table-wrap card" style="padding:0"><table class="table">
+        <thead><tr><th>流水类型</th><th>仓库</th><th>操作单号</th></tr></thead>
+        <tbody>
+          <tr><td>次品入库</td><td>次品仓</td><td>退件单号</td></tr>
+          <tr><td>报损出库</td><td>次品仓</td><td>出库单号</td></tr>
+          <tr><td>返修出库</td><td>次品仓</td><td>业务单号</td></tr>
+          <tr><td>返修入库</td><td>次品仓</td><td>返修出库的业务单号</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="checklist">
+      <h2>八、岗位检查清单</h2>
+      <div class="role-sections">
+        <div class="focus-group purchase">
+          <h3>采购入库流程岗位 <span>来货 / 质检 / 入库</span></h3>
+          <div class="role-cards">
+            <div class="role-card"><h4>仓库 / PDA</h4><div class="checklist"><div class="check">每个采购来货拍物流面单</div><div class="check">找不到入库单时仍要拍物流面单</div><div class="check">根据物流单号或 PO 单号查找采购单</div></div></div>
+            <div class="role-card"><h4>质检 / 入库</h4><div class="checklist"><div class="check">已对接高拍仪时拍送货单</div><div class="check">已绑定入库单不再识别 PO</div><div class="check">找不到采购单时货物先放置一旁</div><div class="check">采购绑定后质检页扫描物流单继续质检</div></div></div>
+            <div class="role-card"><h4>采购</h4><div class="checklist"><div class="check">处理送货单识别失败或无采购单的来货</div><div class="check">完成 PO / 采购单绑定</div><div class="check">确认绑定后通知质检继续作业</div></div></div>
+          </div>
+        </div>
+        <div class="focus-group return">
+          <h3>退件入库流程岗位 <span>退件 / 次品 / 处置</span></h3>
+          <div class="role-cards">
+            <div class="role-card"><h4>仓库 / 退件收货</h4><div class="checklist"><div class="check">次品拍照并确认次品数量</div><div class="check">查看红色处置方案和推荐次品货位</div><div class="check">按供应商生成次品上架任务</div><div class="check">次品拣货只操作次品仓与次品货位</div></div></div>
+            <div class="role-card"><h4>采购 / 次品处理</h4><div class="checklist"><div class="check">维护供应商是否支持返修</div><div class="check">按供应商维护返修、抵扣和赔款信息</div><div class="check">批量方案按相同存放类型选择并拆单</div></div></div>
+            <div class="role-card"><h4>财务 / 平台运营</h4><div class="checklist"><div class="check">按供应商维护赔款方式和凭证</div><div class="check">审批前确认出库单已生成</div><div class="check">审批拒绝后关注数量回到次品池</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout danger"><strong>遇到异常先不要重复操作</strong>物流单未绑定、PO 无法识别、供应商未配置次品货位、审批拒绝等情况，先查看系统提示和图片，再联系对应岗位处理，避免重复生成单据或重复扣减库存。</div>
+    </section>
+  </main>
+  <footer><div class="wrap"><div>ERP 采购入库质检与退件次品处理流程宣导</div><div class="small">本文件用于业务宣导和操作培训；具体权限、接口异常和历史数据以系统实际提示为准。</div></div></footer>
+</body>
+</html>
