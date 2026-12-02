@@ -27,10 +27,10 @@
       <div class="eyebrow"><span>ERP</span><span>业务宣导</span><span>流程版</span></div>
       <h1>采购入库质检与退件次品处理流程</h1>
       <p>面向仓库、采购、质检、平台运营与财务的统一操作口径。请按本文件执行收货、拍照、次品存放、处置、审批和库存流水闭环。</p>
-      <div class="meta"><span>版本：最新流程宣导版</span><span>更新日期：2026-12-02</span><span>适用：采购入库 / 退件 / 次品处理</span></div>
+      <div class="meta"><span>版本：最新流程宣导版</span><span>适用：采购入库 / 退件 / 次品处理</span></div>
     </div>
   </header>
-  <nav class="toc"><div class="wrap"><a href="#remember">先记住</a><a href="#purchase">流程一：采购来货</a><a href="#return">流程二：退件次品</a><a href="#decision">处置方案</a><a href="#approval">审批与单据</a><a href="#modules">模块调整</a><a href="#checklist">岗位检查清单</a></div></nav>
+  <nav class="toc"><div class="wrap"><a href="#remember">流程总览</a><a href="#checklist">岗位职责</a><a href="#purchase">流程二：采购入库</a><a href="#return">流程三：退件入库</a><a href="#decision">处置方案</a><a href="#approval">审批与单据</a><a href="#modules">模块调整</a><a href="#ledger">库存流水</a></div></nav>
   <main class="wrap">
     <section class="section" id="remember">
       <h2>一、先区分两条流程的重点关注事项</h2>
@@ -57,8 +57,32 @@
       </div>
     </section>
 
+    <section class="section" id="checklist">
+      <h2>二、岗位检查清单</h2>
+      <p class="lead">先确认岗位职责，再进入对应业务流程；采购入库与退件入库不共用同一套操作清单。</p>
+      <div class="role-sections">
+        <div class="focus-group purchase">
+          <h3>采购入库流程岗位 <span>来货 / 质检 / 入库</span></h3>
+          <div class="role-cards">
+            <div class="role-card"><h4>仓库 / PDA</h4><div class="checklist"><div class="check">每个采购来货拍物流面单</div><div class="check">找不到入库单时仍要拍物流面单</div><div class="check">根据物流单号或 PO 单号查找采购单</div></div></div>
+            <div class="role-card"><h4>质检 / 入库</h4><div class="checklist"><div class="check">已对接高拍仪时拍送货单</div><div class="check">已绑定入库单不再识别 PO</div><div class="check">找不到采购单时货物先放置一旁</div><div class="check">采购绑定后质检页扫描物流单继续质检</div></div></div>
+            <div class="role-card"><h4>采购</h4><div class="checklist"><div class="check">处理送货单识别失败或无采购单的来货</div><div class="check">完成 PO / 采购单绑定</div><div class="check">确认绑定后通知质检继续作业</div></div></div>
+          </div>
+        </div>
+        <div class="focus-group return">
+          <h3>退件入库流程岗位 <span>退件 / 次品 / 处置</span></h3>
+          <div class="role-cards">
+            <div class="role-card"><h4>仓库 / 退件收货</h4><div class="checklist"><div class="check">次品拍照并确认次品数量</div><div class="check">查看红色处置方案和推荐次品货位</div><div class="check">按供应商生成次品上架任务</div><div class="check">次品拣货只操作次品仓与次品货位</div></div></div>
+            <div class="role-card"><h4>采购 / 次品处理</h4><div class="checklist"><div class="check">维护供应商是否支持返修</div><div class="check">按供应商维护返修、抵扣和赔款信息</div><div class="check">批量方案按相同存放类型选择并拆单</div></div></div>
+            <div class="role-card"><h4>财务 / 平台运营</h4><div class="checklist"><div class="check">按供应商维护赔款方式和凭证</div><div class="check">审批前确认出库单已生成</div><div class="check">审批拒绝后关注数量回到次品池</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout danger"><strong>遇到异常先不要重复操作</strong>物流单未绑定、PO 无法识别、供应商未配置次品货位、审批拒绝等情况，先查看系统提示和图片，再联系对应岗位处理，避免重复生成单据或重复扣减库存。</div>
+    </section>
+
     <section class="section" id="purchase">
-      <h2>二、采购入库流程：正常来货 → PDA 收货 → 入库质检</h2>
+      <h2>三、采购入库流程：正常来货 → PDA 收货 → 入库质检</h2>
       <p class="lead">本流程只适用于采购来货。物流面单由 PDA 收货页面拍摄，送货单由质检页面拍摄；两类图片用途不同，不可混用。</p>
       <div class="card flow">
         <div class="lane">
@@ -108,7 +132,7 @@
     </section>
 
     <section class="section" id="return">
-      <h2>三、退件流程：退件收货 → 次品质检 → 次品处理</h2>
+      <h2>四、退件入库流程：退件收货 → 次品质检 → 次品处理</h2>
       <p class="lead">本流程独立于采购入库流程，不使用采购来货的物流面单 / 送货单 PO 绑定逻辑；退件按退件单、SKU、供应商和次品配置处理。</p>
       <div class="card flow">
         <div class="lane">
@@ -151,10 +175,16 @@
           <div><h3>图 2 重点说明</h3><ul><li>采购在次品处理池中查看待处理数量和采购成本，并进入“处理方案”。</li><li>处理前按供应商、SKU、仓库和次品存放类型筛选。</li><li>批量设置方案时，只能选择相同次品存放类型的数据。</li><li>上架次品区进入返修 / 报损处置；次品框归集进入暂存区处理，不增加次品库存。</li></ul></div>
         </div>
       </div>
+      <div class="reference">
+        <div class="reference-grid">
+          <figure><img src="./return-defective-process-communication-20261202.assets/return-defective-receiving-page.png" alt="退件入库次品操作页面参考截图" /><figcaption>图 3｜退件入库次品操作：展示推荐次品货位，并生成次品上架任务。</figcaption></figure>
+          <div><h3>图 3 重点说明</h3><ul><li>页面同时展示当前作业仓、良品货位和次品货位，次品货位需要使用次品属性货位。</li><li>录入次品数量后，确认推荐次品货位，再点击“生成次品上架任务”。</li><li>生成任务旁提供“查看明细”，用于查看当前次品移动货位上的明细数据。</li><li>收货完成后，次品按供应商进入对应次品仓，形成次品入库流水。</li></ul></div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="decision">
-      <h2>四、次品处置方案与库存结果</h2>
+      <h2>五、次品处置方案与库存结果</h2>
       <div class="table-wrap card" style="padding:0">
         <table class="table">
           <thead><tr><th>存放类型</th><th>一级 / 二级方案</th><th>生成单据</th><th>库存与财务结果</th></tr></thead>
@@ -173,7 +203,7 @@
     </section>
 
     <section class="section" id="approval">
-      <h2>五、单据生成与钉钉审批</h2>
+      <h2>六、单据生成与钉钉审批</h2>
       <p class="lead">审批不是单据生成的前置条件：业务先生成出库单，再将单据推送钉钉审批。</p>
       <div class="process-bar"><span>设置处置方案</span><span>生成出库单</span><span>推送钉钉审批</span><span>审批通过</span><span>仓库作业 / 财务流转</span></div>
       <div class="grid" style="margin-top:18px">
@@ -192,7 +222,7 @@
     </section>
 
     <section class="section" id="modules">
-      <h2>六、相关模块调整</h2>
+      <h2>七、相关模块调整</h2>
       <div class="table-wrap card" style="padding:0"><table class="table">
         <thead><tr><th>模块</th><th>新增 / 调整内容</th><th>使用提示</th></tr></thead>
         <tbody>
@@ -209,7 +239,7 @@
     </section>
 
     <section class="section" id="ledger">
-      <h2>七、库存流水单据口径</h2>
+      <h2>八、库存流水单据口径</h2>
       <div class="table-wrap card" style="padding:0"><table class="table">
         <thead><tr><th>流水类型</th><th>仓库</th><th>操作单号</th></tr></thead>
         <tbody>
@@ -221,28 +251,6 @@
       </table></div>
     </section>
 
-    <section class="section" id="checklist">
-      <h2>八、岗位检查清单</h2>
-      <div class="role-sections">
-        <div class="focus-group purchase">
-          <h3>采购入库流程岗位 <span>来货 / 质检 / 入库</span></h3>
-          <div class="role-cards">
-            <div class="role-card"><h4>仓库 / PDA</h4><div class="checklist"><div class="check">每个采购来货拍物流面单</div><div class="check">找不到入库单时仍要拍物流面单</div><div class="check">根据物流单号或 PO 单号查找采购单</div></div></div>
-            <div class="role-card"><h4>质检 / 入库</h4><div class="checklist"><div class="check">已对接高拍仪时拍送货单</div><div class="check">已绑定入库单不再识别 PO</div><div class="check">找不到采购单时货物先放置一旁</div><div class="check">采购绑定后质检页扫描物流单继续质检</div></div></div>
-            <div class="role-card"><h4>采购</h4><div class="checklist"><div class="check">处理送货单识别失败或无采购单的来货</div><div class="check">完成 PO / 采购单绑定</div><div class="check">确认绑定后通知质检继续作业</div></div></div>
-          </div>
-        </div>
-        <div class="focus-group return">
-          <h3>退件入库流程岗位 <span>退件 / 次品 / 处置</span></h3>
-          <div class="role-cards">
-            <div class="role-card"><h4>仓库 / 退件收货</h4><div class="checklist"><div class="check">次品拍照并确认次品数量</div><div class="check">查看红色处置方案和推荐次品货位</div><div class="check">按供应商生成次品上架任务</div><div class="check">次品拣货只操作次品仓与次品货位</div></div></div>
-            <div class="role-card"><h4>采购 / 次品处理</h4><div class="checklist"><div class="check">维护供应商是否支持返修</div><div class="check">按供应商维护返修、抵扣和赔款信息</div><div class="check">批量方案按相同存放类型选择并拆单</div></div></div>
-            <div class="role-card"><h4>财务 / 平台运营</h4><div class="checklist"><div class="check">按供应商维护赔款方式和凭证</div><div class="check">审批前确认出库单已生成</div><div class="check">审批拒绝后关注数量回到次品池</div></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="callout danger"><strong>遇到异常先不要重复操作</strong>物流单未绑定、PO 无法识别、供应商未配置次品货位、审批拒绝等情况，先查看系统提示和图片，再联系对应岗位处理，避免重复生成单据或重复扣减库存。</div>
-    </section>
   </main>
   <footer><div class="wrap"><div>ERP 采购入库质检与退件次品处理流程宣导</div><div class="small">本文件用于业务宣导和操作培训；具体权限、接口异常和历史数据以系统实际提示为准。</div></div></footer>
 </body>
