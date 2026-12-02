@@ -14,6 +14,7 @@
     .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}.table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}.table th,.table td{padding:13px 14px;text-align:left;border-bottom:1px solid #edf1f6;vertical-align:top}.table th{background:#f7f9fc;color:#344054;font-weight:800;white-space:nowrap}.table tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}.tag.blue{background:var(--blue-soft);color:var(--blue)}.tag.green{background:var(--green-soft);color:var(--green)}.tag.orange{background:var(--orange-soft);color:var(--orange)}.tag.red{background:var(--red-soft);color:var(--red)}.tag.purple{background:var(--purple-soft);color:var(--purple)}
     .focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.focus-group{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.focus-group.purchase{border-top:4px solid var(--blue)}.focus-group.return{border-top:4px solid var(--green)}.focus-group h3{margin:0 0 13px;font-size:19px}.focus-group h3 span{font-size:12px;padding:3px 9px;border-radius:999px;margin-left:7px;vertical-align:middle;font-weight:700}.focus-group.purchase h3 span{color:var(--blue);background:var(--blue-soft)}.focus-group.return h3 span{color:var(--green);background:var(--green-soft)}.focus-list{display:grid;gap:10px}.focus-item{display:flex;gap:10px;padding:11px 12px;background:#f8fafc;border-radius:10px}.focus-item b{display:block;font-size:14px;line-height:1.45}.focus-item p{margin:3px 0 0;color:var(--muted);line-height:1.55}.focus-item:before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--blue)}.focus-group.return .focus-item:before{background:var(--green)}
     .role-sections{display:grid;gap:18px}.role-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.role-card{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fff}.role-card h4{margin:0;color:var(--ink);font-size:15px}.role-card .checklist{margin-top:10px}.role-card .check{background:#f8fafc}
+    .reference{margin:18px 0 0;padding:18px;background:#fff;border:1px solid var(--line);border-radius:14px}.reference-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:18px;align-items:start}.reference figure{margin:0}.reference img{display:block;width:100%;max-height:560px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);border-radius:10px}.reference figcaption{margin-top:8px;color:var(--muted);font-size:12px}.reference h3{margin:0 0 8px;font-size:17px}.reference ul{margin:0;padding-left:20px;color:#475467}.reference li+li{margin-top:8px}
     .callout{border-radius:13px;padding:16px 18px;margin:14px 0;border:1px solid}.callout strong{display:block;margin-bottom:4px}.callout.info{background:var(--blue-soft);border-color:#b8d5ff}.callout.warn{background:var(--orange-soft);border-color:#fed7aa}.callout.danger{background:var(--red-soft);border-color:#fecdd3}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.check{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}.check:before{content:"✓";display:inline-grid;place-items:center;width:21px;height:21px;margin-right:8px;border-radius:50%;background:#dcfce7;color:var(--green);font-weight:800}.process-bar{display:flex;gap:0;margin:14px 0 4px;overflow:auto}.process-bar span{position:relative;min-width:145px;flex:1;text-align:center;padding:12px 22px;background:#f1f5f9;color:#475467}.process-bar span:first-child{border-radius:9px 0 0 9px}.process-bar span:last-child{border-radius:0 9px 9px 0}.process-bar span:not(:last-child):after{content:"";position:absolute;right:-12px;top:0;border-top:22px solid transparent;border-bottom:22px solid transparent;border-left:12px solid #f1f5f9;z-index:2}.process-bar span:not(:first-child){margin-left:8px}
     footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);padding:22px 0 34px}.small{font-size:12px;color:var(--muted)}
     @media(max-width:860px){.hero h1{font-size:28px}.grid,.focus-grid,.role-cards{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}.branch{grid-template-columns:1fr}.wrap{padding:0 16px}.card{padding:17px}}
@@ -95,9 +96,15 @@
       </div>
       <div class="grid">
         <div class="callout info"><strong>物流面单｜PDA 收货页面</strong>每个采购来货必拍；主要用于证明来货物流信息和支撑后续追溯。</div>
-        <div class="callout info"><strong>送货单｜质检页面</strong>每个采购来货必拍；已连接高拍仪时调用设备拍照，并识别送货单上的 PO 单号。</div>
+        <div class="callout info"><strong>送货单｜质检页面</strong>已对接高拍仪的质检节点必须拍；调用设备拍照并识别送货单上的 PO 单号。</div>
       </div>
       <div class="callout warn"><strong>未找到采购单时的现场动作</strong>质检员先把货物放置一旁，不继续质检；采购员完成 PO 绑定后，质检员只需回到质检页面扫描物流单号，即可恢复质检。</div>
+      <div class="reference">
+        <div class="reference-grid">
+          <figure><img src="./return-defective-process-communication-20261202.assets/purchase-inbound-qc-high-camera.png" alt="采购入库质检高拍仪拍照识别送货单参考截图" /><figcaption>图 1｜采购入库质检：高拍仪拍摄送货单，识别送货单上的 PO 单号。</figcaption></figure>
+          <div><h3>图 1 重点说明</h3><ul><li>PDA 收货页拍的是来货物流面单，用于收货和物流追溯。</li><li>质检页拍的是送货单；已对接高拍仪时，点击拍照识别调用设备。</li><li>识别出 PO 且找到采购单后，系统自动绑定入库单。</li><li>无法找到采购单时，货物先放置一旁；采购绑定后，质检员重新扫描物流单号继续质检。</li></ul></div>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="return">
@@ -136,6 +143,12 @@
             <div class="step purple"><b>回传次品处理池</b><small>可按供应商和处置记录继续设置方案。</small></div>
             <div class="step purple"><b>不增加次品库存</b><small>暂存区报损、抵扣账单、索赔均只记录业务结果。</small></div>
           </div>
+        </div>
+      </div>
+      <div class="reference">
+        <div class="reference-grid">
+          <figure><img src="./return-defective-process-communication-20261202.assets/defect-processing-pool.png" alt="次品处理池列表参考截图" /><figcaption>图 2｜次品处理池：按供应商、SKU、仓库和次品存放类型聚合待处理数据。</figcaption></figure>
+          <div><h3>图 2 重点说明</h3><ul><li>采购在次品处理池中查看待处理数量和采购成本，并进入“处理方案”。</li><li>处理前按供应商、SKU、仓库和次品存放类型筛选。</li><li>批量设置方案时，只能选择相同次品存放类型的数据。</li><li>上架次品区进入返修 / 报损处置；次品框归集进入暂存区处理，不增加次品库存。</li></ul></div>
         </div>
       </div>
     </section>
