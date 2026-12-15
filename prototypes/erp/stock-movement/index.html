@@ -919,7 +919,7 @@ function WorkspaceBreadcrumb() {
 }
 const counts = Object.fromEntries(["全部", ...Object.keys(colors)].map((type) => [type, type === "全部" ? notes.length : notes.filter((note) => note[0] === type).length]));
 function App() {
-  const [visible, setVisible] = useState(new URLSearchParams(location.search).get("annotations") !== "off");
+  const [visible, setVisible] = useState(new URLSearchParams(location.search).get("annotations") === "on");
   const [category, setCategory] = useState("全部");
   const [selected, setSelected] = useState(null);
   const [revision, setRevision] = useState(0);
