@@ -233,6 +233,8 @@ tbody tr:nth-child(even) td{background:white}tbody tr:hover td{background:#fafcf
 .simple-operation-meta{margin-top:3px;color:var(--muted);font-size:12px}
 
 
+
+.simple-operation-route{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:#526177}.simple-operation-route b{color:#263751;font-weight:600}.simple-route-arrow{color:#3564d5}
 </style></head><body>
 <div id="root"></div>
 <script>(()=>{var UI=Object.create;var Px=Object.defineProperty;var KI=Object.getOwnPropertyDescriptor;var GI=Object.getOwnPropertyNames;var qI=Object.getPrototypeOf,XI=Object.prototype.hasOwnProperty;var Jt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(r){throw t=0,r}};var QI=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of GI(t))!XI.call(e,o)&&o!==r&&Px(e,o,{get:()=>t[o],enumerable:!(n=KI(t,o))||n.enumerable});return e};var R=(e,t,r)=>(r=e!=null?UI(qI(e)):{},QI(t||!e||!e.__esModule?Px(r,"default",{value:e,enumerable:!0}):r,e));var kx=Jt(ft=>{"use strict";/**
@@ -671,7 +673,8 @@ const sampleOperations = [
     "target_cargo_code": "B-01-01",
     "oper_user_id": 1,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "destination_document_no": "TB-DEMO-002"
   },
   {
     "id": 4,
@@ -682,7 +685,8 @@ const sampleOperations = [
     "target_cargo_code": null,
     "oper_user_id": 2,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "source_document_no": "RK-DEMO-001"
   },
   {
     "id": 5,
@@ -704,7 +708,8 @@ const sampleOperations = [
     "target_cargo_code": "D-02-01",
     "oper_user_id": 1,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "destination_document_no": "SJ-DEMO-010"
   },
   {
     "id": 7,
@@ -726,7 +731,8 @@ const sampleOperations = [
     "target_cargo_code": "D-01-01",
     "oper_user_id": 3,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "destination_document_no": "SJ-DEMO-011"
   },
   {
     "id": 9,
@@ -737,7 +743,8 @@ const sampleOperations = [
     "target_cargo_code": null,
     "oper_user_id": 1,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "source_document_no": "RK-DEMO-008"
   },
   {
     "id": 10,
@@ -748,7 +755,8 @@ const sampleOperations = [
     "target_cargo_code": null,
     "oper_user_id": 2,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "destination_document_no": "SJ-DEMO-009"
   },
   {
     "id": 11,
@@ -770,7 +778,8 @@ const sampleOperations = [
     "target_cargo_code": "D-03-01",
     "oper_user_id": 1,
     "is_del": 0,
-    "dataset": 0
+    "dataset": 0,
+    "destination_document_no": "SJ-DEMO-012"
   },
   {
     "id": 13,
@@ -819,7 +828,7 @@ const notes = [
   ["交互", "查询与重置", "默认仅显示仓库、库存类型、单号、SKU。点击展开可编辑更多条件，收起保留输入和已应用条件。点击查询后，各字段之间按 AND 查询并回到第 1 页。重置恢复剩余数量大于 0 及默认排序。无匹配时显示空状态。", "actions"],
   ["待确认", "数据接入与权限", "页面使用静态示例数据。正式查询的数据范围、仓库数据权限和人员姓名来源待确认。", "data-source"],
   ["规则", "记录范围和排序", "原型展示 is_del = 0。默认按创建时间倒序，同时间按 ID 倒序，空时间置底。原数量、剩余数量按库表原值分别展示，区分空值和 0。", "results"],
-  ["交互", "查看单据操作", "点击单号打开当前单的操作明细。每条展示 SKU、操作方向、数量、库位、操作时间和操作人，按时间和日志编号升序。无明细时展示空状态。关闭后保留原查询和页码。", "record-anchor"],
+  ["交互", "查看单据操作", "点击单号打开当前单的操作明细。每条展示 SKU、移入或移出数量、涉及的单号、库位、操作时间和操作人。移入显示「来源单 → 当前单」，移出显示「当前单 → 去向单」。缺少来源或去向单号时显示「未记录」。按操作时间倒序，同时间按日志编号倒序。无明细时展示空状态。关闭后保留原查询和页码。", "record-anchor"],
   ["交互", "分页", "可切换页码与每页 10、20、50 条。切换每页条数后回到第 1 页，保留已应用条件和排序。", "pagination"]
 ];
 const operatorNames = { 1: "示例操作员 A", 2: "示例操作员 B", 3: "示例操作员 C" };
@@ -896,10 +905,10 @@ function MovementTable({ rows, descending, setDescending, setPage, point, openDo
 }
 function DocumentDetail({ record }) {
   const byId = new Map(records.filter((row) => row.ware_code === record.ware_code && row.move_no === record.move_no).map((row) => [row.id, row]));
-  const operations = sampleOperations.filter((log) => byId.has(log.ware_stock_move_record_id)).sort((a, b) => a.oper_time.localeCompare(b.oper_time) || a.id - b.id);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "document-summary" }, /* @__PURE__ */ React.createElement("h2", { className: "document-id" }, record.move_no), /* @__PURE__ */ React.createElement("p", { className: "document-context" }, record.ware_code, " · ", operations.length, " 条操作")), /* @__PURE__ */ React.createElement("div", { className: "document-content" }, operations.length ? /* @__PURE__ */ React.createElement("ul", { className: "simple-operations", "aria-label": "当前单据操作明细" }, operations.map((log) => {
+  const operations = sampleOperations.filter((log) => byId.has(log.ware_stock_move_record_id)).sort((a, b) => b.oper_time.localeCompare(a.oper_time) || b.id - a.id);
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "document-summary" }, /* @__PURE__ */ React.createElement("h2", { className: "document-id" }, record.move_no), /* @__PURE__ */ React.createElement("p", { className: "document-context" }, record.ware_code, " · ", operations.length, " 条操作 · 最新在前")), /* @__PURE__ */ React.createElement("div", { className: "document-content" }, operations.length ? /* @__PURE__ */ React.createElement("ul", { className: "simple-operations", "aria-label": "当前单据操作明细" }, operations.map((log) => {
     const row = byId.get(log.ware_stock_move_record_id);
-    return /* @__PURE__ */ React.createElement("li", { key: log.id }, /* @__PURE__ */ React.createElement("div", { className: "simple-operation-heading" }, /* @__PURE__ */ React.createElement("strong", null, row.sku), /* @__PURE__ */ React.createElement(Tag, { color: log.oper_type === 1 ? "orange" : "blue" }, directionLabels[log.oper_type], " ", log.quantity), /* @__PURE__ */ React.createElement("time", { dateTime: log.oper_time.replace(" ", "T") }, log.oper_time)), /* @__PURE__ */ React.createElement("div", { className: "simple-operation-meta" }, /* @__PURE__ */ React.createElement("span", null, "库位 ", row.cargo_code), log.target_cargo_code && /* @__PURE__ */ React.createElement("span", null, "目的地库位 ", log.target_cargo_code), /* @__PURE__ */ React.createElement("span", null, "操作人 ", operatorNames[log.oper_user_id])));
+    return /* @__PURE__ */ React.createElement("li", { key: log.id }, /* @__PURE__ */ React.createElement("div", { className: "simple-operation-heading" }, /* @__PURE__ */ React.createElement("strong", null, row.sku), /* @__PURE__ */ React.createElement(Tag, { color: log.oper_type === 1 ? "orange" : "blue" }, directionLabels[log.oper_type], " ", log.quantity), /* @__PURE__ */ React.createElement("time", { dateTime: log.oper_time.replace(" ", "T") }, log.oper_time)), /* @__PURE__ */ React.createElement("div", { className: "simple-operation-route" }, log.oper_type === 2 ? /* @__PURE__ */ React.createElement("span", null, "来源单 ", /* @__PURE__ */ React.createElement("b", null, log.source_document_no ?? "未记录")) : /* @__PURE__ */ React.createElement("span", null, "当前单 ", /* @__PURE__ */ React.createElement("b", null, record.move_no)), /* @__PURE__ */ React.createElement("span", { className: "simple-route-arrow", "aria-hidden": "true" }, "→"), log.oper_type === 2 ? /* @__PURE__ */ React.createElement("span", null, "当前单 ", /* @__PURE__ */ React.createElement("b", null, record.move_no)) : /* @__PURE__ */ React.createElement("span", null, "去向单 ", /* @__PURE__ */ React.createElement("b", null, log.destination_document_no ?? "未记录"))), /* @__PURE__ */ React.createElement("div", { className: "simple-operation-meta" }, /* @__PURE__ */ React.createElement("span", null, "库位 ", row.cargo_code), log.target_cargo_code && /* @__PURE__ */ React.createElement("span", null, "目的地库位 ", log.target_cargo_code), /* @__PURE__ */ React.createElement("span", null, "操作人 ", operatorNames[log.oper_user_id])));
   })) : /* @__PURE__ */ React.createElement("div", { className: "process-empty" }, /* @__PURE__ */ React.createElement("strong", null, "暂无操作明细"))));
 }
 function WorkspaceNav({ onNavigate }) {
