@@ -239,6 +239,17 @@ tbody tr:nth-child(even) td{background:white}tbody tr:hover td{background:#fafcf
 .simple-operation-docs{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#263751}.simple-operation-docs strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}.simple-operation-meta{margin-top:5px}
 
 .sku-flow-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}.sku-flow-picker{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.sku-flow-picker strong{color:#263751}.sku-flow-picker .ant-select{min-width:146px}
+
+.simple-operations .flow-operation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px 13px}
+.flow-operation-main{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.flow-route{display:flex;align-items:flex-start;gap:7px;min-width:0;flex-wrap:wrap}
+.flow-route-node{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.flow-route-node strong{color:#263751;font-size:13px}
+.flow-route-node span,.flow-operation-audit{color:var(--muted);font-size:12px}
+.flow-route-node span b,.flow-operation-audit b{color:#344054;font-weight:550}
+.flow-operation-audit{display:flex;flex-direction:column;align-items:flex-end;text-align:right;justify-content:flex-start;gap:3px;line-height:1.5}
+.flow-operation-audit time{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:480px){.simple-operations .flow-operation{grid-template-columns:minmax(0,1fr) minmax(94px,auto);padding:10px;column-gap:7px}.flow-operation-audit time{white-space:normal}}
 </style></head><body>
 <div id="root"></div>
 <script>(()=>{var UI=Object.create;var Px=Object.defineProperty;var KI=Object.getOwnPropertyDescriptor;var GI=Object.getOwnPropertyNames;var qI=Object.getPrototypeOf,XI=Object.prototype.hasOwnProperty;var Jt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(r){throw t=0,r}};var QI=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of GI(t))!XI.call(e,o)&&o!==r&&Px(e,o,{get:()=>t[o],enumerable:!(n=KI(t,o))||n.enumerable});return e};var R=(e,t,r)=>(r=e!=null?UI(qI(e)):{},QI(t||!e||!e.__esModule?Px(r,"default",{value:e,enumerable:!0}):r,e));var kx=Jt(ft=>{"use strict";/**
@@ -819,7 +830,7 @@ const normalizeBatch = (value) => [...new Set(value.toUpperCase().split(/[\s,，
 const stockOptions = [{ value: "gt0", label: "大于 0" }, { value: "eq0", label: "等于 0" }];
 const notes = [
   ["页面", "单据库存记录", "供仓库运营和库存排查人员查询移动流水及单据操作。入口为「仓库管理 / 库存查询」，点击单号查看该单据下对应 SKU 的库存流转。", "page-title"],
-  ["字段", "仓库", "对应 ware_code。可搜索的多选下拉，默认全部。已选仓库之间按 OR 查询。正式选项来自具备查看权限的仓库。", "field-ware_code"],
+  ["字段", "仓库", "对应 ware_code。可搜索的多选下拉，默认全部。已选仓库之间按 OR 查询。仓库权限与仓库系统其他模块一致。有模块权限且配置了仓库时，只显示已配置仓库；有模块权限但未配置仓库时，显示全部仓库。", "field-ware_code"],
   ["字段", "库存类型", "对应 stock_type，可多选，默认全部，已选类型之间按 OR 查询。枚举为 1 占用、2 预占用、3 在途、4 待上架、5 操作可用、6 操作不可用。空值显示「—」。", "field-type"],
   ["字段", "单号", "对应 move_no，单项最长 120 字符，支持换行、空格、逗号、分号分隔，最多 100 个，去重后按任一单号精确匹配。一个单号可有多条单据库存记录。仓库列放在单号之前。", "field-move_no"],
   ["字段", "SKU", "对应 sku，单项最长 50 字符，支持批量粘贴，最多 100 个，去重后按任一 SKU 精确匹配。", "field-sku"],
@@ -830,9 +841,9 @@ const notes = [
   ["字段", "创建时间", "对应 create_time，按日期区间查询，两端可独立留空。包含开始和结束日，反向区间会提示并保留上次结果。列表显示到秒。", "field-dates"],
   ["字段", "更新时间", "对应 update_time，按日期区间查询，规则与创建时间一致；限定日期时不命中空值。列表显示到秒。", "field-update-dates"],
   ["交互", "查询与重置", "默认仅显示仓库、库存类型、单号、SKU。点击展开可编辑更多条件，收起保留输入和已应用条件。点击查询后，各字段之间按 AND 查询并回到第 1 页。重置恢复剩余数量大于 0 及默认排序。无匹配时显示空状态。", "actions"],
-  ["待确认", "数据接入与权限", "页面使用静态示例数据。正式查询的数据范围、仓库数据权限和人员姓名来源待确认。", "data-source"],
+  ["待确认", "数据接入与权限", "页面使用静态示例数据。正式查询的数据接入范围和人员姓名来源待确认。", "data-source"],
   ["规则", "记录范围和排序", "原型展示 is_del = 0。默认按创建时间倒序，同时间按 ID 倒序，空时间置底。原数量、剩余数量按库表原值分别展示，区分空值和 0。", "results"],
-  ["交互", "查看 SKU 库存流转", "点击单号，默认查看所点击记录的 SKU 在当前单据中的移入、移出。同单包含多个 SKU 时，可在抽屉切换。每条展示移入或移出数量、涉及的单号、库位、操作时间和操作人。有两个单号时直接按库存流向展示，用箭头连接；只有一个时直接展示该单号。按操作时间倒序，同时间按日志编号倒序。所选 SKU 无流转记录时展示空状态。关闭后保留原查询和页码。", "record-anchor"],
+  ["交互", "查看 SKU 库存流转", "点击单号，默认查看所点击记录的 SKU 在当前单据中的移入、移出。同单包含多个 SKU 时，可在抽屉切换。每笔左侧按库存方向展示移出单、移入单和已记录的库位，单号用箭头连接，标签标出当前记录的移入或移出数量。右侧显示操作人和操作时间。仅有一侧单号或库位时，展示已记录的信息。按操作时间倒序，同时间按日志编号倒序。所选 SKU 无流转记录时展示空状态。关闭后保留原查询和页码。", "record-anchor"],
   ["交互", "分页", "可切换页码与每页 10、20、50 条。切换每页条数后回到第 1 页，保留已应用条件和排序。", "pagination"]
 ];
 const operatorNames = { 1: "示例操作员 A", 2: "示例操作员 B", 3: "示例操作员 C" };
@@ -926,9 +937,12 @@ function DocumentDetail({ record }) {
     }
   ) : /* @__PURE__ */ React.createElement("strong", null, sku))), /* @__PURE__ */ React.createElement("div", { className: "document-content" }, operations.length ? /* @__PURE__ */ React.createElement("ul", { className: "simple-operations", "aria-label": "所选 SKU 的库存流转记录" }, operations.map((log) => {
     const row = byId.get(log.ware_stock_move_record_id);
-    const relatedNo = log.oper_type === 2 ? log.source_document_no : log.destination_document_no;
-    const documents = relatedNo ? log.oper_type === 2 ? [relatedNo, record.move_no] : [record.move_no, relatedNo] : [record.move_no];
-    return /* @__PURE__ */ React.createElement("li", { key: log.id }, /* @__PURE__ */ React.createElement("div", { className: "simple-operation-heading" }, /* @__PURE__ */ React.createElement("span", { className: "simple-operation-docs" }, /* @__PURE__ */ React.createElement("strong", null, documents[0]), documents[1] && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "simple-route-arrow" }, "→"), /* @__PURE__ */ React.createElement("strong", null, documents[1]))), /* @__PURE__ */ React.createElement(Tag, { color: log.oper_type === 1 ? "orange" : "blue" }, directionLabels[log.oper_type], " ", log.quantity), /* @__PURE__ */ React.createElement("time", { dateTime: log.oper_time.replace(" ", "T") }, log.oper_time)), /* @__PURE__ */ React.createElement("div", { className: "simple-operation-meta" }, /* @__PURE__ */ React.createElement("span", null, "库位 ", row.cargo_code), log.target_cargo_code && /* @__PURE__ */ React.createElement("span", null, "目的地库位 ", log.target_cargo_code), /* @__PURE__ */ React.createElement("span", null, "操作人 ", operatorNames[log.oper_user_id])));
+    const inbound = log.oper_type === 2;
+    const from = { number: inbound ? log.source_document_no : record.move_no, location: inbound ? log.source_location_code : row.cargo_code };
+    const to = { number: inbound ? record.move_no : log.destination_document_no, location: inbound ? row.cargo_code : log.target_cargo_code };
+    const showFrom = Boolean(from.number || from.location);
+    const showTo = Boolean(to.number || to.location);
+    return /* @__PURE__ */ React.createElement("li", { key: log.id, className: "flow-operation" }, /* @__PURE__ */ React.createElement("div", { className: "flow-operation-main" }, /* @__PURE__ */ React.createElement("div", { className: "flow-route" }, showFrom && /* @__PURE__ */ React.createElement("div", { className: "flow-route-node" }, from.number && /* @__PURE__ */ React.createElement("strong", null, from.number), from.location && /* @__PURE__ */ React.createElement("span", null, "移出库位 ", /* @__PURE__ */ React.createElement("b", null, from.location))), showFrom && showTo && /* @__PURE__ */ React.createElement("span", { className: "simple-route-arrow", "aria-hidden": "true" }, "→"), showTo && /* @__PURE__ */ React.createElement("div", { className: "flow-route-node" }, to.number && /* @__PURE__ */ React.createElement("strong", null, to.number), to.location && /* @__PURE__ */ React.createElement("span", null, "移入库位 ", /* @__PURE__ */ React.createElement("b", null, to.location)))), /* @__PURE__ */ React.createElement(Tag, { color: inbound ? "blue" : "orange" }, directionLabels[log.oper_type], " ", log.quantity)), /* @__PURE__ */ React.createElement("div", { className: "flow-operation-audit" }, /* @__PURE__ */ React.createElement("span", null, "操作人 ", /* @__PURE__ */ React.createElement("b", null, operatorNames[log.oper_user_id] ?? "—")), /* @__PURE__ */ React.createElement("time", { dateTime: log.oper_time.replace(" ", "T") }, log.oper_time)));
   })) : /* @__PURE__ */ React.createElement("div", { className: "process-empty" }, /* @__PURE__ */ React.createElement("strong", null, "该 SKU 在此单据下暂无流转记录"))));
 }
 function WorkspaceNav({ onNavigate }) {
