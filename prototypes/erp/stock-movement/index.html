@@ -238,7 +238,7 @@ tbody tr:nth-child(even) td{background:white}tbody tr:hover td{background:#fafcf
 
 .simple-operation-docs{display:inline-flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:#263751}.simple-operation-docs strong{font-size:13px;font-weight:650;overflow-wrap:anywhere}.simple-operation-meta{margin-top:5px}
 
-.sku-flow-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}.sku-flow-picker{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.sku-flow-picker strong{color:#263751}.sku-flow-picker .ant-select{min-width:146px}
+.sku-flow-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}.sku-flow-picker{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.sku-flow-picker strong{color:#263751}
 
 .simple-operations .flow-operation{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px 13px}
 .flow-operation-main{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
@@ -843,7 +843,7 @@ const notes = [
   ["交互", "查询与重置", "默认仅显示仓库、库存类型、单号、SKU。点击展开可编辑更多条件，收起保留输入和已应用条件。点击查询后，各字段之间按 AND 查询并回到第 1 页。重置恢复剩余数量大于 0 及默认排序。无匹配时显示空状态。", "actions"],
   ["待确认", "数据接入与权限", "页面使用静态示例数据。正式查询的数据接入范围和人员姓名来源待确认。", "data-source"],
   ["规则", "记录范围和排序", "原型展示 is_del = 0。默认按创建时间倒序，同时间按 ID 倒序，空时间置底。原数量、剩余数量按库表原值分别展示，区分空值和 0。", "results"],
-  ["交互", "查看 SKU 库存流转", "点击单号，默认查看所点击记录的 SKU 在当前单据中的移入、移出。同单包含多个 SKU 时，可在抽屉切换。每笔左侧按库存方向展示移出单、移入单和已记录的库位，单号用箭头连接，标签标出当前记录的移入或移出数量。右侧显示操作人和操作时间。仅有一侧单号或库位时，展示已记录的信息。按操作时间倒序，同时间按日志编号倒序。所选 SKU 无流转记录时展示空状态。关闭后保留原查询和页码。", "record-anchor"],
+  ["交互", "查看 SKU 库存流转", "点击单号，查看所点击行的 SKU 在当前单据中的移入、移出。抽屉顶部显示该 SKU；查看其他 SKU 时，从列表打开对应行。每笔左侧按库存方向展示移出单、移入单和已记录的库位，单号用箭头连接，标签标出当前记录的移入或移出数量。右侧显示操作人和操作时间。仅有一侧单号或库位时，展示已记录的信息。按操作时间倒序，同时间按日志编号倒序。所选 SKU 无流转记录时展示空状态。关闭后保留原查询和页码。", "record-anchor"],
   ["交互", "分页", "可切换页码与每页 10、20、50 条。切换每页条数后回到第 1 页，保留已应用条件和排序。", "pagination"]
 ];
 const operatorNames = { 1: "示例操作员 A", 2: "示例操作员 B", 3: "示例操作员 C" };
@@ -919,23 +919,10 @@ function MovementTable({ rows, descending, setDescending, setPage, point, openDo
   } }, "创建人 / 创建时间 ", descending ? "↓" : "↑")), /* @__PURE__ */ React.createElement("th", { scope: "col" }, "更新时间"))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((row) => /* @__PURE__ */ React.createElement("tr", { key: row.dataset + "-" + row.id }, /* @__PURE__ */ React.createElement("td", null, row.ware_code), /* @__PURE__ */ React.createElement("td", null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "record-link", "aria-label": "查看单号 " + row.move_no + " 下 SKU " + row.sku + " 的库存流转", onClick: (event) => openDocument(row, event.currentTarget) }, row.move_no)), /* @__PURE__ */ React.createElement("td", null, typeLabel(row.stock_type)), /* @__PURE__ */ React.createElement("td", null, row.sku), /* @__PURE__ */ React.createElement("td", null, row.cargo_code), /* @__PURE__ */ React.createElement("td", { className: "number" }, display(row.quantity)), /* @__PURE__ */ React.createElement("td", { className: "number" }, display(row.available_stock)), /* @__PURE__ */ React.createElement("td", { className: "timestamp creator-cell" }, /* @__PURE__ */ React.createElement("span", { className: "creator-id" }, personLabel(row.create_user_id)), /* @__PURE__ */ React.createElement(RecordTimestamp, { value: row.create_time })), /* @__PURE__ */ React.createElement("td", { className: "timestamp" }, /* @__PURE__ */ React.createElement(RecordTimestamp, { value: row.update_time })))), !rows.length && /* @__PURE__ */ React.createElement("tr", { className: "empty" }, /* @__PURE__ */ React.createElement("td", { colSpan: 9 }, /* @__PURE__ */ React.createElement("strong", null, "未找到匹配记录"), /* @__PURE__ */ React.createElement("span", { className: "note" }, "请调整查询条件后重试。"))))));
 }
 function DocumentDetail({ record }) {
-  const [sku, setSku] = useState(record.sku);
   const documentRows = records.filter((row) => row.is_del === 0 && row.dataset === record.dataset && row.ware_code === record.ware_code && row.move_no === record.move_no);
-  const skuChoices = [...new Set(documentRows.map((row) => row.sku))].sort();
-  const byId = new Map(documentRows.filter((row) => row.sku === sku).map((row) => [row.id, row]));
+  const byId = new Map(documentRows.filter((row) => row.sku === record.sku).map((row) => [row.id, row]));
   const operations = sampleOperations.filter((log) => log.is_del === 0 && log.dataset === record.dataset && byId.has(log.ware_stock_move_record_id)).sort((a, b) => b.oper_time.localeCompare(a.oper_time) || b.id - a.id);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "document-summary sku-flow-summary" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "document-id" }, record.move_no), /* @__PURE__ */ React.createElement("p", { className: "document-context" }, record.ware_code, " · ", operations.length, " 笔流转 · 最新在前")), /* @__PURE__ */ React.createElement("div", { className: "sku-flow-picker" }, /* @__PURE__ */ React.createElement("label", { htmlFor: skuChoices.length > 1 ? "movement-flow-sku" : void 0 }, "SKU"), skuChoices.length > 1 ? /* @__PURE__ */ React.createElement(
-    Select,
-    {
-      id: "movement-flow-sku",
-      "aria-label": "流转 SKU",
-      value: sku,
-      showSearch: true,
-      virtual: false,
-      onChange: setSku,
-      options: skuChoices.map((value) => ({ value, label: value }))
-    }
-  ) : /* @__PURE__ */ React.createElement("strong", null, sku))), /* @__PURE__ */ React.createElement("div", { className: "document-content" }, operations.length ? /* @__PURE__ */ React.createElement("ul", { className: "simple-operations", "aria-label": "所选 SKU 的库存流转记录" }, operations.map((log) => {
+  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "document-summary sku-flow-summary" }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", { className: "document-id" }, record.move_no), /* @__PURE__ */ React.createElement("p", { className: "document-context" }, record.ware_code, " · ", operations.length, " 笔流转 · 最新在前")), /* @__PURE__ */ React.createElement("div", { className: "sku-flow-picker" }, /* @__PURE__ */ React.createElement("span", null, "SKU"), /* @__PURE__ */ React.createElement("strong", null, record.sku))), /* @__PURE__ */ React.createElement("div", { className: "document-content" }, operations.length ? /* @__PURE__ */ React.createElement("ul", { className: "simple-operations", "aria-label": "所选 SKU 的库存流转记录" }, operations.map((log) => {
     const row = byId.get(log.ware_stock_move_record_id);
     const inbound = log.oper_type === 2;
     const from = { number: inbound ? log.source_document_no : record.move_no, location: inbound ? log.source_location_code : row.cargo_code };
